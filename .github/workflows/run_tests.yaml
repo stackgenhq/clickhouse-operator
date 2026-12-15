@@ -150,10 +150,13 @@ jobs:
       - name: Run Tests
         id: run-tests
         continue-on-error: true
+        env:
+          TEST_MODE: ${{ github.event.inputs.test_mode }}
+          TEST_MASK: ${{ github.event.inputs.test_mask }}
         run: |
           echo "Test run settings:"
-          echo "  test mode: ${{ github.event.inputs.test_mode }}"
-          echo "  test mask: ${{ github.event.inputs.test_mask }}"
+          echo "  test mode: ${TEST_MODE}"
+          echo "  test mask: ${TEST_MASK}"
           echo
 
           source ~/venv/qa/bin/activate
@@ -165,21 +168,21 @@ jobs:
           echo "  image pull policy: ${IMAGE_PULL_POLICY}"
           echo
 
-          if [[ "${{ github.event.inputs.test_mask }}" != '' ]]
+          if [[ "${TEST_MASK}" != '' ]]
           then
-            ONLY="${{ github.event.inputs.test_mask }}"
+            ONLY="${TEST_MASK}"
           else
             ONLY="*"
           fi
 
-          if [[ "${{ github.event.inputs.test_mode }}" == 'Run all' ]]
+          if [[ "${TEST_MODE}" == 'Run all' ]]
           then
             test_mode="--test-to-end"
           fi
 
           # Skip retries when test_mask selects a specific test — retries mask real bugs during debugging.
           retry_args=()
-          if [[ -z "${{ github.event.inputs.test_mask }}" ]]; then
+          if [[ -z "${TEST_MASK}" ]]; then
             retry_args+=(--retry "/regression/e2e.test_operator/test_0:,5,,30")
           fi
 

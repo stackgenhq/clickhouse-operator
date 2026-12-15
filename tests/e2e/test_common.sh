@@ -79,7 +79,7 @@ PRELOAD_IMAGES_ALL=(
     "clickhouse/clickhouse-keeper:26.3"
     "altinity/clickhouse-keeper:25.3.8.30001.altinityfips"
     # Zookeeper
-    "docker.io/zookeeper:3.8.4"
+    "docker.io/zookeeper:3.8.8"
     # Misc
     "registry.access.redhat.com/ubi8/ubi-minimal:latest"
     "nginx:latest"
