@@ -49,14 +49,18 @@ jobs:
           cr package deploy/helm/clickhouse-operator
 
       - name: Resolve Helm release ID and NAME
+        env:
+          EVENT_RELEASE_ID: ${{ github.event.release.id }}
+          EVENT_RELEASE_NAME: ${{ github.event.release.name }}
+          INPUT_RELEASE_TAG: ${{ github.event.inputs.release_tag }}
         run: |
           set -euo pipefail
-          RELEASE_ID="${{ github.event.release.id }}"
-          RELEASE_NAME="${{ github.event.release.name }}"
+          RELEASE_ID="${EVENT_RELEASE_ID}"
+          RELEASE_NAME="${EVENT_RELEASE_NAME}"
           if [[ -z "${RELEASE_ID}" || -z "${RELEASE_NAME}" ]]; then
           
-            RELEASE_ID=$(curl -s -H "Accept: application/json" https://github.com/${{ github.repository }}/releases/${{ github.event.inputs.release_tag }} | jq .id)
-            RELEASE_NAME="${{ github.event.inputs.release_tag }}"
+            RELEASE_ID=$(curl -s -H "Accept: application/json" "https://github.com/${GITHUB_REPOSITORY}/releases/${INPUT_RELEASE_TAG}" | jq .id)
+            RELEASE_NAME="${INPUT_RELEASE_TAG}"
           fi
           echo "RELEASE_ID=$RELEASE_ID" >> "$GITHUB_ENV"
           echo "RELEASE_NAME=$RELEASE_NAME" >> "$GITHUB_ENV"

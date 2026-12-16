@@ -16,17 +16,17 @@ spec:
     spec:
       containers:
       - name: grafana
-        image: grafana/grafana:9.3.6
+        image: grafana/grafana:12.4.17
         ports:
         - containerPort: 3000
           name: web
         resources:
           limits:
             cpu: 100m
-            memory: 100Mi
+            memory: 256Mi
           requests:
             cpu: 100m
-            memory: 100Mi
+            memory: 256Mi
         env:
         - name: GF_AUTH_BASIC_ENABLED
           value: "true"
